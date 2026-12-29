@@ -1,0 +1,78 @@
+/* Brand and inventory pages. The angled banner echoes the original skewed header
+   without allowing the image to escape the viewport. */
+/* The image is a real HTML asset, so its relative path always resolves
+   correctly whether the site is opened locally or served by a host. */
+.brand-hero { background:var(--navy-deep); color:white; position:relative; isolation:isolate; overflow:hidden; min-height:clamp(265px,25vw,355px); display:grid; align-items:center; }
+.brand-visual { position:absolute; inset:0 0 0 32%; z-index:-2; background:#080d14; overflow:hidden; clip-path:polygon(8% 0,100% 0,100% 100%,0 100%); }
+.brand-visual img { display:block; width:100%; height:100%; object-fit:cover; object-position:center var(--brand-focus,50%); }
+.brand-wordmark .brand-visual { background:#050505; }
+.brand-wordmark .brand-visual img { object-fit:contain; padding:12px 18px 12px 52px; filter:brightness(1.25); }
+.brand-hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,var(--navy-deep) 0%,var(--navy-deep) 25%,rgba(7,21,45,.91) 35%,rgba(7,21,45,.33) 50%,rgba(7,21,45,.06) 66%,transparent 84%); }
+.brand-hero::after { content:""; position:absolute; right:0; bottom:0; height:5px; width:100%; background:linear-gradient(90deg,var(--orange) 0 22%,transparent 22%); pointer-events:none; }
+.brand-hero-inner { position:relative; padding-block:clamp(34px,5vw,70px); }
+.breadcrumb { color:#e1eaf6; font-size:.88rem; font-weight:650; display:inline-block; margin-bottom:17px; }
+.breadcrumb:hover { color:#ff976f; }
+.brand-hero h1 { color:white; font-size:clamp(2.75rem,6.8vw,5.85rem); max-width:100%; overflow-wrap:anywhere; text-shadow:0 2px 22px #07152d99; }
+.brand-hero p { color:#e7eef9; margin-top:13px; font-size:1.08rem; text-shadow:0 1px 8px #07152d; }
+.inventory { padding-block: clamp(42px,5vw,70px); }
+.inventory .section-heading h2 { font-size: clamp(1.55rem,2.8vw,2.5rem); }
+.vehicle-card { padding: clamp(17px,2.8vw,34px); background: white; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 28px; min-width: 0; }
+.vehicle-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 13px; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.vehicle-heading h2 { font-size: clamp(1.4rem,3vw,2.2rem); overflow-wrap: anywhere; }
+.vehicle-subtitle { margin-top: 7px; font-size: .94rem; color: var(--muted); }
+.status { font-size: .78rem; font-weight: 750; border: 1px solid #b6d8c8; background: #ecf8f0; color: #1b6644; white-space: nowrap; padding: 5px 10px; border-radius: 4px; }
+.vehicle-layout { display: grid; grid-template-columns: minmax(0,1.02fr) minmax(0,.98fr); gap: clamp(20px,4vw,52px); align-items: start; }
+.vehicle-gallery { min-width: 0; display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,106px),1fr)); gap: 8px; }
+.vehicle-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: center; border-radius: 6px; border: 1px solid var(--line); }
+/* Main photos use the photo’s native proportions: no cropping, squeezing or grey letterboxing.
+   Thumbnails fill an even grid; the viewer displays their full original image. */
+.vehicle-gallery img:first-of-type { grid-column: 1/-1; aspect-ratio: auto; align-self: start; }
+.js .vehicle-gallery img { cursor: zoom-in; }
+.js .vehicle-gallery img:hover { border-color: var(--orange); }
+.vehicle-gallery:not(:has(img)) { grid-template-columns: minmax(0,1fr); }
+.vehicle-gallery:not(:has(img))::before { content: "Vehicle photos on request"; display: grid; place-items: center; min-height: 210px; background: var(--soft); color: var(--muted); text-align: center; border-radius: 8px; border: 1px dashed #acb8c7; padding: 20px; }
+.vehicle-info { min-width: 0; }
+.vehicle-info h3 { margin-bottom: 14px; font-size: 1.16rem; }
+.spec-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 18px; margin: 0 0 23px; }
+.spec { padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; }
+.spec dt { font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 750; margin-bottom: 4px; }
+.spec dd { margin: 0; font-size: .93rem; font-weight: 600; overflow-wrap: anywhere; }
+.spec-wide { grid-column: 1/-1; }
+.spec-wide dd { font-weight: 400; color: var(--muted); line-height: 1.55; }
+.buy-btn { min-width: 160px; }
+.empty-state { padding-block: 70px; }
+.empty-state p { margin: 14px 0 22px; }
+/* The photo viewer works with every image in a card, regardless of gallery length. */
+.photo-dialog { background: #081325; color: white; border: 1px solid #334359; border-radius: 10px; padding: 0; width: min(94vw,1100px); max-width: 100%; max-height: 92dvh; overflow: auto; }
+.photo-dialog::backdrop { background: rgba(3,10,23,.84); }
+.photo-dialog-inner { display: grid; gap: 10px; padding: 14px; }
+.photo-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.photo-top p { color: white; font-size: .95rem; }
+.photo-action { color: white; background: #22344e; border: 1px solid #415674; padding: 8px 15px; min-height: 44px; cursor: pointer; border-radius: 5px; }
+.photo-action:hover { background: #435675; }
+.photo-action:disabled { opacity: .4; cursor: default; }
+.photo-dialog img { width: auto; max-width: 100%; height: auto; max-height: 69dvh; object-fit: contain; margin-inline: auto; }
+.photo-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.photo-controls p { color: #d9e2f0; }
+@media(max-width: 800px) {
+  .vehicle-layout { grid-template-columns: minmax(0,1fr); }
+  /* The emblem is visible in the upper background; copy sits over the
+     same continuous banner, where the gradient protects readability. */
+  .brand-hero { align-items:end; min-height:330px; }
+  .brand-visual { inset:0 0 19% 0; clip-path:none; }
+  .brand-visual img { object-fit:cover; object-position:center var(--brand-focus,50%); }
+  .brand-wordmark .brand-visual img { object-fit:contain; padding:8px 16px 30px; }
+  .brand-hero::before { background:linear-gradient(0deg,var(--navy-deep) 0%,var(--navy-deep) 12%,rgba(7,21,45,.97) 27%,rgba(7,21,45,.63) 43%,rgba(7,21,45,.12) 64%,transparent 83%); }
+  .brand-hero-inner { padding-block:155px 26px; }
+  .brand-hero .breadcrumb { margin-bottom:12px; }
+  .brand-hero p { margin-top:9px; font-size:1rem; }
+  .vehicle-gallery { grid-template-columns: repeat(auto-fill,minmax(min(100%,90px),1fr)); }
+}
+@media(max-width: 480px) {
+  .vehicle-heading { flex-wrap: wrap; padding-bottom: 16px; margin-bottom: 16px; }
+  .vehicle-gallery { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .spec-grid { gap: 0 13px; }
+  .spec dd { font-size: .88rem; }
+  .buy-btn { width: 100%; }
+  .photo-dialog-inner { padding: 10px; }
+}

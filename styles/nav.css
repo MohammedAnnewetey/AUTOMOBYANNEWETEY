@@ -1,0 +1,55 @@
+/* Shared angled navigation. Entire link panels are interactive, not just text. */
+.site-header { position: sticky; top: 0; z-index: 100; background: linear-gradient(90deg,#fff 0 50%,var(--navy-deep) 50% 100%); border-bottom: 3px solid var(--orange); }
+.nav-shell { width: min(var(--max), calc(100% - 80px)); margin: auto; display: flex; align-items: stretch; gap: 24px; min-height: 84px; }
+.brand-logo { position: relative; display: block; width: 205px; height: 80px; overflow: hidden; flex: 0 0 205px; align-self: center; }
+.brand-logo img { position: absolute; width: 220px; height: auto; max-width: none; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.nav-rail { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: clamp(10px,2vw,26px); isolation: isolate; }
+.nav-rail::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -20px; right: 0; background: var(--navy-deep); clip-path: polygon(36px 0,100% 0,100% 100%,0 100%); }
+.nav-rail::after { content: ""; position: absolute; top: 0; bottom: 0; left: -20px; width: 42px; z-index: -1; background: var(--orange); clip-path: polygon(36px 0,42px 0,6px 100%,0 100%); }
+.main-nav { display: flex; align-items: center; gap: 4px; color: #fff; font-size: .93rem; font-weight: 650; }
+.main-nav > a, .cars-dropdown > summary { min-height: 52px; padding: 0 clamp(11px,1.55vw,23px); display: flex; align-items: center; justify-content: center; position: relative; white-space: nowrap; isolation: isolate; transition: color .2s; }
+.main-nav > a::before, .cars-dropdown > summary::before { content: ""; position: absolute; inset: 0 4px; transform: skewX(-13deg); background: transparent; z-index: -1; transition: background .2s; pointer-events: none; }
+.main-nav > a:hover::before, .cars-dropdown > summary:hover::before, .cars-dropdown[open] > summary::before { background: #233e66; }
+.main-nav > a[aria-current="page"]::before, .cars-dropdown[data-active] > summary::before { background: var(--orange-dark); }
+.main-nav > a[aria-current="page"]:hover::before, .cars-dropdown[data-active] > summary:hover::before { background: #d04723; }
+.cars-dropdown { position: relative; }
+.cars-dropdown summary { cursor: pointer; list-style: none; gap: 9px; user-select: none; }
+.cars-dropdown summary::-webkit-details-marker { display: none; }
+.chevron { border: solid currentColor; border-width: 0 1.5px 1.5px 0; width: 7px; height: 7px; transform: rotate(45deg); margin-top: -4px; transition: transform .2s; }
+.cars-dropdown[open] .chevron { transform: rotate(225deg); margin-top: 2px; }
+.dropdown-content { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); width: 360px; max-width: calc(100vw - 36px); border: 1px solid var(--line); border-top: 3px solid var(--orange); background: white; box-shadow: var(--shadow); padding: 13px; border-radius: 0 0 9px 9px; color: var(--navy); display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.dropdown-content a { padding: 11px 12px; min-width: 0; border-radius: 4px; font-size: .88rem; }
+.dropdown-content a:hover, .dropdown-content a[aria-current="page"] { background: var(--soft); color: var(--orange-dark); }
+.dropdown-content .all-brands { grid-column: 1/-1; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; margin-bottom: 5px; }
+.nav-contact { flex: 0 0 auto; color: white; background: transparent; border: 1px solid #61728a; padding: 12px 17px; border-radius: 4px; display: inline-flex; gap: 9px; align-items: center; justify-content: center; font-size: .9rem; font-weight: 750; white-space: nowrap; min-height: 46px; }
+.nav-contact .ui-icon { width: 21px; height: 21px; color: #67dba0; }
+.nav-contact:hover { background: white; color: var(--navy); }
+.nav-contact:hover .ui-icon { color: #167447; }
+.menu-toggle { display: none; }
+@media (max-width: 900px) {
+  .site-header { background: white; border-bottom-width: 2px; }
+  .nav-shell { width: calc(100% - 36px); min-height: 70px; gap: 0 12px; flex-wrap: wrap; justify-content: space-between; align-items:center; }
+  .brand-logo { height: 66px; width: 174px; flex-basis: 174px; }
+  .brand-logo img { width: 174px; }
+  .nav-rail { display: contents; isolation: auto; }
+  .nav-rail::before,.nav-rail::after { display:none; }
+  .nav-contact { display: none; }
+  .main-nav { width: 100%; align-items: stretch; flex-direction: column; gap: 3px; color: var(--navy); padding: 0 0 12px; }
+  .main-nav > a, .cars-dropdown > summary { min-height: 50px; justify-content: flex-start; background: var(--soft); border-left: 3px solid transparent; padding: 10px 15px; border-radius: 3px; }
+  .main-nav > a::before,.cars-dropdown > summary::before { display:none; }
+  .main-nav > a[aria-current="page"], .cars-dropdown[data-active] > summary { color: var(--orange-dark); border-left-color: var(--orange); }
+  .main-nav > a:hover,.cars-dropdown > summary:hover { color: var(--orange-dark); }
+  .js .menu-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 9px 15px 9px 24px; color: white; border: 0; background: var(--navy-deep); cursor: pointer; font-weight: 700; min-height: 44px; clip-path: polygon(12px 0,100% 0,100% 100%,0 100%); }
+  .menu-lines { display: inline-block; width: 19px; height: 13px; border-block: 2px solid currentColor; position: relative; }
+  .menu-lines::after { content: ""; position:absolute; left:0; right:0; top:4px; height:2px; background:currentColor; }
+  .js .main-nav:not(.is-open) { display: none; }
+  .main-nav.is-open { max-height: calc(100dvh - 75px); overflow-y: auto; overscroll-behavior: contain; }
+  .cars-dropdown > summary { justify-content: space-between; padding-right: 17px; }
+  .dropdown-content { position: static; width: 100%; max-width:none; transform: none; box-shadow: none; border: 0; background: #fff; border-radius: 7px; padding: 8px; }
+  .dropdown-content a { min-height: 44px; padding: 10px; }
+}
+@media (max-width: 350px) {
+  .brand-logo { width: 155px; flex-basis:155px; }
+  .brand-logo img { width:155px; }
+  .js .menu-toggle { padding-right: 12px; gap:7px; }
+}
